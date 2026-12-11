@@ -1,0 +1,41 @@
+PASS tests/api.test.js (6.981 s)
+  auth
+    ✓ login succeeds and rejects bad password (502 ms)
+    ✓ duplicate email and weak password rejected (257 ms)
+    ✓ protected routes need a token (295 ms)
+  events
+    ✓ admin creates; normal user forbidden (287 ms)
+    ✓ duplicate code rejected on create and update (258 ms)
+    ✓ update keeps own code and changes fields (247 ms)
+    ✓ list hides past events; search filters (276 ms)
+    ✓ delete and add-seats (admin only) (260 ms)
+    ✓ missing fields rejected (257 ms)
+  bookings
+    ✓ books, stores total price, reduces seats (330 ms)
+    ✓ invalid ticket count 0 rejected, seats unchanged (312 ms)
+    ✓ invalid ticket count -1 rejected, seats unchanged (267 ms)
+    ✓ invalid ticket count 1.5 rejected, seats unchanged (245 ms)
+    ✓ invalid ticket count "2" rejected, seats unchanged (226 ms)
+    ✓ invalid ticket count undefined rejected, seats unchanged (228 ms)
+    ✓ cannot exceed seats; sold out rejected (230 ms)
+    ✓ past events cannot be booked (261 ms)
+    ✓ price at booking time is kept after price change (277 ms)
+    ✓ my bookings only lists own (352 ms)
+    ✓ cancel returns seats, only once, only owner (287 ms)
+    ✓ cannot cancel after event started; unknown booking 404 (245 ms)
+
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   98.19 |     91.2 |     100 |     100 |                   
+ app.js            |     100 |    81.48 |     100 |     100 | 10,38-52          
+ bookingService.js |     100 |      100 |     100 |     100 |                   
+ db.js             |     100 |      100 |     100 |     100 |                   
+ errors.js         |     100 |      100 |     100 |     100 |                   
+ eventService.js   |   95.38 |    93.75 |     100 |     100 | 10-12             
+-------------------|---------|----------|---------|---------|-------------------
+Test Suites: 1 passed, 1 total
+Tests:       21 passed, 21 total
+Snapshots:   0 total
+Time:        7.11 s
+Ran all test suites.
