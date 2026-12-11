@@ -1,0 +1,29 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+
+/* Page background: soft marigold and indigo glows over a faint dotted "ticket paper" texture */
+body.bg-paper {
+  background-color: #eef0f3;
+  background-image:
+    radial-gradient(60rem 30rem at 100% 0%, rgba(242, 176, 30, 0.35), transparent 60%),
+    radial-gradient(50rem 30rem at 0% 100%, rgba(91, 108, 255, 0.25), transparent 60%),
+    radial-gradient(rgba(22, 33, 58, 0.08) 1px, transparent 1px);
+  background-size: auto, auto, 18px 18px;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+@layer components {
+  .field { @apply w-full rounded-lg border border-ink/20 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ink; }
+  .btn { @apply rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink/85 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ink disabled:cursor-not-allowed disabled:bg-ink/30; }
+  .btn-ghost { @apply rounded-lg border border-ink/25 px-3 py-2 text-sm font-medium hover:bg-ink/5 focus-visible:ring-2 focus-visible:ring-ink; }
+  /* Ticket shape: a mask cuts half-circle notches where the date stub meets the body,
+     so the page background shows through whatever it looks like. */
+  .ticket {
+    background: #fff;
+    -webkit-mask: radial-gradient(circle .6rem at 5.5rem 0, #0000 97%, #000) top / 100% 51% no-repeat,
+                  radial-gradient(circle .6rem at 5.5rem 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+            mask: radial-gradient(circle .6rem at 5.5rem 0, #0000 97%, #000) top / 100% 51% no-repeat,
+                  radial-gradient(circle .6rem at 5.5rem 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+  }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
